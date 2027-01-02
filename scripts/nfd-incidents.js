@@ -17,12 +17,47 @@ dayjs.extend(timezone);
 dayjs.extend(utc);
 dayjs.tz.setDefault('America/Chicago');
 
+const zipAreas = {
+  37013: 'Antioch',
+  37027: 'Brentwood',
+  37072: 'Goodlettsville',
+  37076: 'Hermitage',
+  37080: 'Joelton',
+  37115: 'Madison',
+  37135: 'Nolensville',
+  37138: 'Old Hickory',
+  37189: 'Whites Creek',
+  37201: 'Downtown',
+  37203: 'Gulch / Midtown',
+  37204: 'Melrose / Berry Hill',
+  37205: 'Belle Meade',
+  37206: 'East Nashville',
+  37207: 'Dickerson Pike',
+  37208: 'North Nashville / Germantown',
+  37209: 'West Nashville / The Nations',
+  37210: 'Wedgewood-Houston',
+  37211: 'Nolensville Pike / Crieve Hall',
+  37212: 'Hillsboro Village / Belmont',
+  37213: 'East Bank',
+  37214: 'Donelson',
+  37215: 'Green Hills',
+  37216: 'Inglewood',
+  37217: 'Airport / Priest Lake',
+  37218: 'Bordeaux',
+  37219: 'Downtown',
+  37220: 'Oak Hill',
+  37221: 'Bellevue',
+  37228: 'MetroCenter',
+  37232: 'Vanderbilt Medical Center',
+  37240: 'Vanderbilt',
+};
+
 module.exports = (robot) => {
   // Configure dayjs
   const baseUrl = 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Nashville_Fire_Department_Active_Incidents_view/FeatureServer/0/query';
 
   const tableTitle = '🔥 Nashville Fire Active Incidents 🚒';
-  const tableHeading = ['Time', 'Postal Code', 'Type', 'Units Dispatched'];
+  const tableHeading = ['Time', 'Postal Code', 'Area', 'Type', 'Units Dispatched'];
 
   const buildRows = (data) => {
     const events = {};
@@ -59,6 +94,7 @@ module.exports = (robot) => {
           .tz(event.DispatchDateTime, 'America/Chicago')
           .fromNow(),
         event.PostalCode,
+        zipAreas[event.PostalCode] ?? '',
         event.incident_type_id,
         remaining > 0
           ? `${visibleUnits.join(', ')} + ${remaining} more`
